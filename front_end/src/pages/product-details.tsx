@@ -1,10 +1,10 @@
 import { RotateCcw, Shield, ShoppingCart, Truck } from "lucide-react"
-import Header from "./header"
-import { Badge } from "./ui/badge"
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "./ui/breadcrumb"
+import Header from "../components/header"
+import { Badge } from "../components/ui/badge"
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "../components/ui/breadcrumb"
 import img_teste from '@/assets/planificateur-de-taches-ordre-du-jour-de-la-liste-de-controle-concept.jpg'
-import { Button } from "./ui/button"
-import { Card } from "./ui/card"
+import { Button } from "../components/ui/button"
+import { Card } from "../components/ui/card"
 
 const ProductDetails = ()=> {
 
