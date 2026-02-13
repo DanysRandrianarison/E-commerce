@@ -2,6 +2,7 @@ import type { RouteObject } from "react-router-dom"
 import AppLayout from "./App.layout"
 import Landing from "./pages/landing"
 import PrivateLayout from "./app/layout"
+import ProductDetails from "./components/product-details"
 
 
 
@@ -11,6 +12,10 @@ const RouteurBuilder = ()=> {
             path: '',
             element: <Landing/>
         }, 
+        {
+            path:'product/details',
+            element: <ProductDetails/>
+        }
         
         
     ]
