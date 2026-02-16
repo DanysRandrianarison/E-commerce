@@ -33,7 +33,7 @@ class Product(CreatedModifiedAbstract):
         indexes = [
             models.Index(fields=['id','slug']),
             models.Index(fields=['name']),
-            models.Index(fields=['-created-at'])
+            models.Index(fields=['-created_at'])
         ]
     def __str__(self):
         return self.name
