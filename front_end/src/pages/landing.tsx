@@ -47,7 +47,7 @@ const Landing = ()=> {
                         </Select>
                     </div>
                     <div>
-                        <Label className=" mb-2">Category</Label>
+                        <Label className=" mb-2">Sort By</Label>
                         <Select>
                             <SelectTrigger className=" w-full py-5">
                                 <SelectValue/>
