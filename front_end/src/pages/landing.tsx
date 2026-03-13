@@ -6,8 +6,30 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent,SelectItem,SelectTrigger, SelectValue } from "@/components/ui/select"
 import { ChevronRight } from "lucide-react"
 import img_teste from '@/assets/planificateur-de-taches-ordre-du-jour-de-la-liste-de-controle-concept.jpg'
+import axiosInstance from "@/axios.instance"
+import { useEffect, useState } from "react"
+import type { Product } from "@/types/types"
 
 const Landing = ()=> {
+    const [products, setProduct] = useState<Product[]>([])
+
+    const fetchProducts = async ()=> {
+        const response = await axiosInstance.get('products/')
+              .then((res)=> {
+                setProduct(res.data)
+
+              })
+              .catch((err)=> {
+                console.log(err)
+              })
+
+    }
+
+    useEffect(()=> {
+        fetchProducts()
+    }, [])
+
+
     return (
         <div className=" min-h-screen bg-background">
             <Header/>
@@ -68,48 +90,24 @@ const Landing = ()=> {
                 <div className=" container mx-auto px-4">
                     <p className=" text-muted-foreground text-sm">Showing 30 products</p>
                     <div className=" grid gap-10 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-5  ">
-                        <Card className=" overflow-hidden hover:shadow-lg transition-shadow flex flex-col h-full pt-0 bg-primary-foreground">
+                        {
+                            products.map((product, i)=> (
+                                <Card className=" overflow-hidden hover:shadow-lg transition-shadow flex flex-col h-full pt-0 bg-primary-foreground">
                             <div className=" relative h-48 overflow-hidden bg-muted mb-0">
-                                <img  src={img_teste} alt=""  className=" absolute inset-0 object-cover hover:scale-105 transition-transform w-full h-full" />
+                                <img  src={product.image} alt=""  className=" absolute inset-0 object-cover hover:scale-105 transition-transform w-full h-full" />
                             </div>
                             <div className=" px-4 grid gap-2 ">
-                                <div className=" bg-green-200 w-fit  rounded-2xl p-1 px-2 text-sm text-green-700 font-semibold ">In stock</div>
-                                <p className="text-sm text-muted-foreground">Ordinateur portable HP core i7 7eme generation </p>
-                                <h3 className=" font-semibold text-foreground ">$ 137.00</h3>
+                                <div className=" bg-green-200 w-fit  rounded-2xl p-1 px-2 text-sm text-green-700 font-semibold ">{product.available?'In Stock': 'No disponible' }</div>
+                                <p className="text-sm text-muted-foreground">{ product.name} </p>
+                                <h3 className=" font-semibold text-foreground ">$ {product.price}</h3>
                                 <div className=" flex justify-center"><Button className=" px-10">Buy now</Button></div>
                             </div>
                             
                         </Card>
-                        <Card className=" overflow-hidden hover:shadow-lg transition-shadow flex flex-col h-full pt-0">
-                            <div className=" relative h-48 overflow-hidden bg-muted">
-                                <img  src={img_teste} alt=""  className=" absolute inset-0 object-cover hover:scale-105 transition-transform w-full h-full" />
-                            </div>
-                            <div className=" p-4 grid gap-4">
-                                <div className=" bg-green-200 w-fit block rounded-2xl p-1 px-2 text-sm text-green-700 font-semibold">In stock</div>
-                                <p className=" text-sm  text-muted-foreground">Ordinateur portable </p>
-                            </div>
-                            
-                        </Card>
-                        <Card className=" overflow-hidden hover:shadow-lg transition-shadow flex flex-col h-full pt-0">
-                            <div className=" relative h-48 overflow-hidden bg-muted">
-                                <img  src={img_teste} alt=""  className=" absolute inset-0 object-cover hover:scale-105 transition-transform w-full h-full" />
-                            </div>
-                            <div className=" p-4 grid gap-4">
-                                <div className=" bg-green-200 w-fit block rounded-2xl p-1 px-2 text-sm text-green-700 font-semibold">In stock</div>
-                                <p className=" font-semibold text-foreground">Ordinateur portable </p>
-                            </div>
-                            
-                        </Card>
-                        <Card className=" overflow-hidden hover:shadow-lg transition-shadow flex flex-col h-full pt-0">
-                            <div className=" relative h-48 overflow-hidden bg-muted">
-                                <img  src={img_teste} alt=""  className=" absolute inset-0 object-cover hover:scale-105 transition-transform w-full h-full" />
-                            </div>
-                            <div className=" p-4 grid gap-4">
-                                <div className=" bg-green-200 w-fit block rounded-2xl p-1 px-2 text-sm text-green-700 font-semibold">In stock</div>
-                                <p className=" font-semibold text-foreground">Ordinateur portable </p>
-                            </div>
-                            
-                        </Card>
+
+                            ))
+                        }
+                        
                     </div>
 
                 </div>

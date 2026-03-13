@@ -5,7 +5,7 @@ import { Input } from "./ui/input"
 
 const Header = ()=> {
     return (
-        <header className="  sticky top-0 -40 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60 ">
+        <header className="  z-50 sticky top-0 -40 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60 ">
             <div className=" px-4 h-18 flex justify-between items-center container mx-auto">
                 <div>
                     <Link to=' ' className=" flex items-center gap-2">
